@@ -1,6 +1,6 @@
 # **Running Test Assertions in BusinessWorks**
 
-## ## **Introduction**
+##  **Introduction**
 
 This document provides demo instructions for running Test Assertions in BusinessWorks 6.5 with the BusinessWorks Maven Plugin.
 The test assertions feature provides the capability to run unit tests within BusinessWorks 6.5.  Unit tests focus on testing small “units” of work, which in BusinessWorks maps to individual sub-processes.  Ideally this is done in a standalone manner, with no touchpoints with or dependencies on other components or interfaces. This is distinct from interface or system testing which would test the service/operation as a whole.  Interface tests could be run using other tools such as SOAP UI.
@@ -11,13 +11,16 @@ While test assertions have been available in previous versions of BusinessWorks,
 
 ## **Pre-requisites**
 •	BW 6.5.0 (with no HFs) – there is a known issue with BW 6.5.0 HF3 (and possibly HF1 and HF2).  If HF3 is currently installed it is possible to temporarily move the contents of <TIBCO HOME>\bw\6.5\system\hotfix to another directory to run this demo
+
 •	Maven:
 https://maven.apache.org/download.cgi
+
 •	BusinessWorks Maven Plugin – follow instructions here:
 https://github.com/TIBCOSoftware/bw6-plugin-maven
+
 •	UnitTestDemo.zip downloaded in an accessible location
 
-## ## **Opening Demo Project and Overview of Processes**
+##  **Opening Demo Project and Overview of Processes**
 
 1.	Open Business Studio for BusinessWorks and create a new Workspace
 2.	Go to File -> Import -> General -> Existing Studio Projects Into Workspace and hit Next:
