@@ -33,4 +33,4 @@ https://github.com/TIBCOSoftware/bw6-plugin-maven
 
 4.	In the Project Explorer window drill down through the Processes in the demo project and open the UnitsService Process.  This is the top level process which offers two REST calls to retrieve distance unit and temperature unit:
 
-
+[[images/studio_bwp_process3.png]]
