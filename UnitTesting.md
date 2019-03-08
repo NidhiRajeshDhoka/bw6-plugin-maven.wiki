@@ -28,3 +28,9 @@ https://github.com/TIBCOSoftware/bw6-plugin-maven
 [[images/import_studio_project1.png]]
 
 3.	Select the “Select archive file” radio button and browse to the supplied UnitTestDemo.zip file then hit Finish:
+
+[[images/import_studio_project2.png]]
+
+4.	In the Project Explorer window drill down through the Processes in the demo project and open the UnitsService Process.  This is the top level process which offers two REST calls to retrieve distance unit and temperature unit:
+
+
