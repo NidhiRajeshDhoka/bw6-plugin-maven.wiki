@@ -144,36 +144,36 @@ It should now look like the following:
 
 ## Running the Unit Tests in Business Studio
 
-1.	In Business Studio, right-click on demo.application and choose Generate POM for Application.  Set Tibco Home as the TIBCO Home for your BW installation with no trailing slash, e.g. C:\tibco\bw650 for Windows.  Set BW Home as the relative path to the version-specific BW folder under TIBCO Home (with leading slash and no trailing slash), e.g. \bw\6.5 for Windows.  Hit Finish:
+1.In Business Studio, right-click on demo.application and choose Generate POM for Application.  Set Tibco Home as the TIBCO Home for your BW installation with no trailing slash, e.g. C:\tibco\bw650 for Windows.  Set BW Home as the relative path to the version-specific BW folder under TIBCO Home (with leading slash and no trailing slash), e.g. \bw\6.5 for Windows.  Hit Finish:
 
 [[images/pom_generation24.png]]
 
-2.	This will now have converted the existing projects to Maven nature, added a new project called demo.application.parent and created pom.xml files in all projects:
+2.This will now have converted the existing projects to Maven nature, added a new project called demo.application.parent and created pom.xml files in all projects:
 
 [[images/parent_creation25.png]]
 
-3.	Go to Run -> Debug Configurations, right-click on Maven Build and choose New.  For the Base directory choose Browse Workspace and choose demo.application.parent.  In goals enter “clean initialize site package”, then hit Debug:
+3.Go to Run -> Debug Configurations, right-click on Maven Build and choose New.  For the Base directory choose Browse Workspace and choose demo.application.parent.  In goals enter “clean initialize site package”, then hit Debug:
 
 [[images/maven-run_configration26.png]]
 
-4.	The tests will now be executed and the output shown in the Console window.  We should see that one of the Tests has succeeded and one has failed.  This has also caused the build to fail:
+4.The tests will now be executed and the output shown in the Console window.  We should see that one of the Tests has succeeded and one has failed.  This has also caused the build to fail:
 
 [[images/console27.png]]
 
-5.	Open GetDistanceUnit.bwp and select the Mapper activity, then the Properties tab and Input.  It’s now obvious that there is a copy/paste error in the Otherwise clause for the unit element which incorrectly maps to “miles”:
+5.Open GetDistanceUnit.bwp and select the Mapper activity, then the Properties tab and Input.  It’s now obvious that there is a copy/paste error in the Otherwise clause for the unit element which incorrectly maps to “miles”:
 
 [[images/input_correction28.png]]
 
-6.	Set the unit under Otherwise to be “kilometres”:
+6.Set the unit under Otherwise to be “kilometres”:
 
 [[images/input_correction29.png]]
 
-7.	Save the Process
-8.	Go back to Run -> Debug Configurations, choose Maven Build -> New_configuration and hit Debug:
+7.Save the Process
+8.Go back to Run -> Debug Configurations, choose Maven Build -> New_configuration and hit Debug:
 
 [[images/maven_run_configuration30.png]]
 
-9.	Again the tests will be run and this time both tests should complete successfully:
+9.Again the tests will be run and this time both tests should complete successfully:
 
 [[images/console31.png]]
 
@@ -185,6 +185,60 @@ The ear file will now have successfully have been built and is located at <works
 2.Run:
 mvn clean initialize site package
 This should produce the same results as running Debug from within Business Studio:
+
+[[images/cmd_prompt32.png]]
+
+[[images/cmd_prompt33.png]]
+
+## Unit Test Reports and Test Coverage Reports
+
+The “site” goal that we included in both the Maven debug configuration in Business Studio and on the command line produces unit test reports and test coverage reports.  These test reports are located at <workspace location>\demo.application\target\site.  
+1.Open index.html using your browser of choice
+2.Select Project Reports -> bwtest.  This shows a summary of the tests that were run and whether they passed or failed:
+
+[[images/test_report34.png]]
+
+3.From the same folder, open bwcoverage.html.  This shows a summary of which processes and activities are covered by unit tests, for the entire project and as breakdown for each process:
+
+[[images/test_report35.png]]
+
+Note that the top-level process isn’t included in this list as it can’t be unit tested.  This could be used within CI tools such as Jenkins to ensure that a certain percentage of tests are covered in order to allow a build to proceed.
+
+## Limitations
+
+•	Only sub-processes can be used for unit testing – top-level processes aren’t supported
+•	Only simple (primitive) assertions are currently supported
+•	BusinessWorks needs to be installed on the same server where the tests are to be run
+•	Mocking of outbound service calls, e.g. invoke REST API, DB calls, EMS queue sender, is not currently supported, but is planned for future releases
+•	Unit Tests can currently only be invoked via Maven
+
+
+## Recommendations/Best Practice
+•	Keep sub-processes small so that they perform distinct functions which can be individually unit tested
+•	Keep top-level processes thin so that they only perform transport-level logic.  Mappings and transformation can then be performed in sub-processes which can be unit tested
+•	Keep one unit test (and one process) per test file and use a suitable naming standard so that it’s obvious what each file is used for
+
+## Tips and Other Considerations
+•	When specifying inputs to a start activity and adding assertions, make sure that the Test File is correct – it tends to revert to the last Test File that was added.  Go to the Tests tab in the Process-level properties to change this
+•	This document uses assertions on the End activity, but they can be used on any activity that has an Output
+•	TIBCO Home and BW Home can be changed in the pom.xml file of the application, e.g. demo.application.  If using the Maven editor in Business Studio the values are in the Properties section of the Overview:
+ 
+[[images/tibco_home_change36.png]]
+
+•The following goals can be used with the BW Maven plug-in:
+clean – remove files generated by previous build 
+initialize – initialize build state.  Always include
+site – generate the project’s site documentation, including unit test reports and test coverage reports
+test – run unit tests
+package – Build the BW ear file. Note that this also runs test, so don’t specify test if you’re including package
+deploy – deploy to target environment
+
+These goals are all part of the standard Maven Lifecycle.  More information on the Maven lifecycle is available here:
+https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html
+•	Maven can be called from CI tools such as Jenkins
+
+
+
 
 
 
