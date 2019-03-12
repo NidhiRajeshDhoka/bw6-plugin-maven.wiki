@@ -100,11 +100,7 @@ Note, you don’t have to save the process after adding test inputs and assertio
 
 [[images/assertion16.png]]
 
-10.	In a similar way to above, complete the mappings so that you also assert the following:
-
- Element under $End-input	AssertType	goldInput
-subUnitType	                  string	“yards”
-numberOfSubUnits	            int	         1760
+10.	In a similar way to above, complete the mappings so that you also assert "subUnitType" and "numberOfSubUnits"
 
 It should look like this:
 
@@ -130,13 +126,7 @@ It should look like this:
 
 [[images/assertion22.png]]
 
-16.	Repeat the process that was followed above for GetDistanceUnit-NAM to set the assertions for GetDistanceUnit-EMEA with the following values:
-
- Element under $End-input	AssertType	goldInput
-unit	                          string	“kilometres”
-metric	                         boolean	true()
-subUnitType	                  string	“metres”
-numberOfSubUnits	             int	1000
+16.	Repeat the process that was followed above for GetDistanceUnit-NAM to set the assertions for GetDistanceUnit-EMEA with "unit","metric","subUnitType"and "numberOfSubUnits"
 
 It should now look like the following:
 
