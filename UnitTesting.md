@@ -159,6 +159,7 @@ It should now look like the following:
 [[images/input_correction29.png]]
 
 7.Save the Process
+
 8.Go back to Run -> Debug Configurations, choose Maven Build -> New_configuration and hit Debug:
 
 [[images/maven_run_configuration30.png]]
@@ -199,7 +200,8 @@ Note that the top-level process isn’t included in this list as it can’t be u
 •	Only sub-processes can be used for unit testing – top-level processes aren’t supported
 •	Only simple (primitive) assertions are currently supported
 •	BusinessWorks needs to be installed on the same server where the tests are to be run
-•	Mocking of outbound service calls, e.g. invoke REST API, DB calls, EMS queue sender, is not currently supported, but is planned for future releases
+•	Mocking of outbound service calls, e.g. invoke REST API, DB calls, EMS queue sender, is not currently supported, 
+        but is planned for future releases
 •	Unit Tests can currently only be invoked via Maven
 
 
